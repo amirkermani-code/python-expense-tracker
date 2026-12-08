@@ -26,6 +26,25 @@ class ExpenseManager:
 
         return False
 
+    def update_expense(self, expense_id, **kwargs):
+
+        allowed_fields = {
+            "title",
+            "amount",
+            "category",
+            "date",
+            "description"
+        }
+
+        for expense in self.expenses:
+            if expense.id == expense_id:
+                for field, value in kwargs.items():
+                    if field in allowed_fields:
+                        setattr(expense, field, value)
+                return True
+
+        return False
+
     def get_total_expenses(self):
         total = 0
 

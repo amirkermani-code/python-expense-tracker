@@ -35,7 +35,7 @@ def load_expenses():
     expenses = []
     for data in expenses_data:
         expense = Expense(
-            id=data["id"],
+            expense_id=data["id"],
             title=data["title"],
             amount=data["amount"],
             category=data["category"],

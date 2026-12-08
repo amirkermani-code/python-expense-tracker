@@ -1,1 +1,26 @@
-[]
+[
+    {
+        "id": 1,
+        "title": "Internet Bill",
+        "amount": 50.0,
+        "category": "Utilities",
+        "date": "2026-01-05",
+        "description": "Monthly"
+    },
+    {
+        "id": 2,
+        "title": "Groceries",
+        "amount": 120.5,
+        "category": "Food",
+        "date": "2026-01-16",
+        "description": "Weekly shopping"
+    },
+    {
+        "id": 3,
+        "title": "Updated Bus Ticket",
+        "amount": "5.0",
+        "category": "Transport",
+        "date": "2026-01-17",
+        "description": "Daily Cost"
+    }
+]
