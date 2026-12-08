@@ -1,0 +1,35 @@
+class ExpenseManager:
+
+    def __init__(self):
+        self.expenses = []
+
+    def add_expense(self, expense):
+        self.expenses.append(expense)
+
+    def view_expenses(self):
+        for expense in self.expenses:
+            print(expense.id, expense.title, expense.amount)
+
+    def find_expense(self, expense_id):
+        for expense in self.expenses:
+            if expense.id == expense_id:
+                return expense
+
+        return None
+
+    def delete_expense(self, expense_id):
+        expense = self.find_expense(expense_id)
+
+        if expense is not None:
+            self.expenses.remove(expense)
+            return True
+
+        return False
+
+    def get_total_expenses(self):
+        total = 0
+
+        for expense in self.expenses:
+            total += expense.amount
+
+        return total
