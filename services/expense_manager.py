@@ -66,3 +66,15 @@ class ExpenseManager:
 
     def get_total_expenses(self):
         return sum(expense.amount for expense in self.expenses)
+
+    def get_category_totals(self):
+        totals = {}
+
+        for expense in self.expenses:
+            category = expense.category
+            if category in totals:
+                totals[category] += expense.amount
+            else:
+                totals[category] = expense.amount
+
+        return totals

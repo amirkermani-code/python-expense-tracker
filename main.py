@@ -30,6 +30,14 @@ def main():
         date="2026-01-17",
         description="Daily Cost"
     ))
+    manager.add_expense(Expense(
+        expense_id=4,
+        title="Restaurant",
+        amount=30.0,
+        category="Food",
+        date="2026-01-20",
+        description="Dinner"
+    ))
 
     expense = Expense(
         expense_id=10,
@@ -98,6 +106,13 @@ def main():
 
     print("\n--- Checking the data type ---")
     print("isinstance check:", isinstance(loaded_expenses[0], Expense))
+
+    print("\n--- Category Report ---")
+
+    category_totals = manager.get_category_totals()
+
+    for category, total in category_totals.items():
+        print(f"{category}: {total}")
 
 
 if __name__ == "__main__":

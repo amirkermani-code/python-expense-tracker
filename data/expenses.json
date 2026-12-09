@@ -22,5 +22,13 @@
         "category": "Transport",
         "date": "2026-01-17",
         "description": "Daily Cost"
+    },
+    {
+        "id": 4,
+        "title": "Restaurant",
+        "amount": 30.0,
+        "category": "Food",
+        "date": "2026-01-20",
+        "description": "Dinner"
     }
 ]
