@@ -1,10 +1,14 @@
+from models.expense import Expense
+
 class ExpenseManager:
 
     def __init__(self):
         self.expenses = []
 
     def add_expense(self, expense):
+        expense.validate()
         self.expenses.append(expense)
+        return True
 
     def view_expenses(self):
         for expense in self.expenses:
@@ -14,16 +18,13 @@ class ExpenseManager:
         for expense in self.expenses:
             if expense.id == expense_id:
                 return expense
-
         return None
 
     def delete_expense(self, expense_id):
         expense = self.find_expense(expense_id)
-
         if expense is not None:
             self.expenses.remove(expense)
             return True
-
         return False
 
     def update_expense(self, expense_id, **kwargs):
@@ -36,19 +37,32 @@ class ExpenseManager:
             "description"
         }
 
-        for expense in self.expenses:
-            if expense.id == expense_id:
-                for field, value in kwargs.items():
-                    if field in allowed_fields:
-                        setattr(expense, field, value)
-                return True
+        if not set(kwargs.keys()).issubset(allowed_fields):
+            return False
 
-        return False
+        expense = self.find_expense(expense_id)
+        if expense is None:
+            return False
+
+        current_values = {
+            "expense_id": expense.id,
+            "title": expense.title,
+            "amount": expense.amount,
+            "category": expense.category,
+            "date": expense.date,
+            "description": expense.description
+        }
+
+        new_values = current_values.copy()
+        new_values.update(kwargs)
+
+        temp_expense = Expense(**new_values)
+        temp_expense.validate()
+
+        for field, value in kwargs.items():
+            setattr(expense, field, value)
+
+        return True
 
     def get_total_expenses(self):
-        total = 0
-
-        for expense in self.expenses:
-            total += expense.amount
-
-        return total
+        return sum(expense.amount for expense in self.expenses)

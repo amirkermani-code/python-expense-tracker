@@ -1,10 +1,9 @@
-# Temporary test for the Expense class
 from models.expense import Expense
 from services.expense_manager import ExpenseManager
 import utils.file_handler as file_handler
 
-def main():
 
+def main():
     manager = ExpenseManager()
 
     manager.add_expense(Expense(
@@ -32,26 +31,65 @@ def main():
         description="Daily Cost"
     ))
 
-    result = manager.update_expense(
-        3,
-        title="Updated Bus Ticket",
-        amount="5.0"
+    expense = Expense(
+        expense_id=10,
+        title="",
+        amount=50,
+        category="Food",
+        date="2026-01-05"
     )
 
+    try:
+        expense.validate()
+        print("Expense is valid.")
+    except ValueError as error:
+        print("Validation Error:", error)
+
+    test_amounts = [
+        True,
+        float("nan"),
+        float("inf"),
+        -50
+    ]
+
+    for amount in test_amounts:
+        test_expense = Expense(
+            expense_id=100,
+            title="Validation Test",
+            amount=amount,
+            category="Testing",
+            date="2026-12-09"
+        )
+
+        try:
+            test_expense.validate()
+            print(f"Amount {amount}: Valid")
+        except ValueError as error:
+            print(f"Amount {amount}: Invalid - {error}")
+
+    result = manager.update_expense(3, title="Updated Bus Ticket", amount=5.0)
     print("Update successful:", result)
 
-    updated_expense = manager.find_expense(3)
+    result = manager.update_expense(3, unknown_field="test")
+    print(result)
 
+    try:
+        manager.update_expense(3, amount=-10)
+    except ValueError as error:
+        print("Validation Error:", error)
+
+    updated_expense = manager.find_expense(3)
+    print("Amount after failed update:", updated_expense.amount)
+
+    updated_expense = manager.find_expense(3)
     if updated_expense is not None:
         print(updated_expense.title)
         print(updated_expense.amount)
 
     result = manager.update_expense(99, title="Unknown Expense")
-
     print("Invalid ID test:", result)
 
     file_handler.save_expenses(manager.expenses)
-
     loaded_expenses = file_handler.load_expenses()
 
     print("--- Recovered costs ---")
@@ -60,6 +98,7 @@ def main():
 
     print("\n--- Checking the data type ---")
     print("isinstance check:", isinstance(loaded_expenses[0], Expense))
+
 
 if __name__ == "__main__":
     main()
